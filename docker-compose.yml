@@ -1,0 +1,13 @@
+services:
+  # The Database
+  db:
+    image: amazon/dynamodb-local
+    container_name: dynamodb-local
+    ports:
+      - "8000:8000"
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ."
+    volumes:
+      - dynamodb_data:/home/dynamodblocal/data # Persist data
+
+volumes:
+  dynamodb_data:
